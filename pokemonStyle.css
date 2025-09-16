@@ -1,0 +1,43 @@
+body {
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+  url("pokemonBack.jpg") no-repeat center center fixed;
+  background-size: cover;
+}
+
+h1 {
+  font-size: 80px;
+  text-align: center;
+  background-color: #555555;
+  color: #7C88B6;
+  border-radius: 60px;
+}
+
+.mainButtons {
+  text-align: center;
+}
+
+.class1 {
+  background-color: #5B6AA4;
+  border-radius: 60px;
+  font-size: 30px;
+  padding: 10px;
+}
+
+.generate {
+  background-color: #5B6AA4;
+  border-radius: 60px;
+  font-size: 30px;
+  padding: 10px;
+}
+
+.generateButton {
+  text-align: center;
+  margin-top: 30px;
+}
+
+p{
+  text-align: center;
+  font-size: 20px;
+  background-color: #5B6AA4;
+  border-radius: 60px;
+}

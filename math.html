@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<link rel="stylesheet" href="mathstyle.css">
+<head>
+  <meta charset="UTF-8">
+  <title>math</title>
+</head>
+<body>
+
+<a href="main.html">
+  <div class="text-center">
+    <button>To Main menu</button>
+  </div>
+</a>
+
+<div class="text-center">
+  <button onclick="showProblems()">generate problem</button>
+</div>
+
+<p id="know">0</p>
+<p id="work">0</p>
+
+<h1 id="problem" class="text-center"></h1>
+
+<div style="text-align: center">
+  <label for="input"></label><input id="input" type="number" placeholder="Enter result"></input>
+
+  <button id="checkResult" onclick="checkResult()">check result</button>
+  <button id="dontKnowButton" onclick="dontKnow()">I dont know that</button>
+</div>
+
+
+<p id="isCorrect" class="text-center"></p>
+
+<script>
+
+  let work = 0
+  let know = 0
+
+  let problems = ["√1", "√4", "√9", "√16", "√289", "√169", "√25", "√64", "15²", "(-3)²", "20²", "(-10)²", "19²", "6²", "16²"]
+
+  function updateWorkKnow() {
+    document.getElementById("work").innerHTML = work;
+    document.getElementById("know").innerHTML = know;
+  }
+
+  setInterval(updateWorkKnow, 50);
+
+  function removeSolvedProblem(solvedProblem) {
+    const index = problems.indexOf(solvedProblem);
+    if (index !== -1) {
+      problems.splice(index, 1);
+    }
+  }
+
+  input.addEventListener("keydown", function (event) {
+    if (event.key === "Enter") {
+      checkResult();
+    }
+  });
+
+  function dontKnow() {
+    document.getElementById("isCorrect").innerHTML = "its ok!";
+    showProblems();ß
+  }
+
+  function checkResult() {
+    const checkButton = document.getElementById("checkResult");
+    checkButton.disabled = true;
+    checkButton.style.opacity = 0.5;
+
+    setTimeout(() => {
+      checkButton.disabled = false;
+      checkButton.style.opacity = 1;
+    }, 1000);
+
+    const currentProblem = document.getElementById("problem").textContent;
+    const userInput = document.getElementById("input").value;
+
+    // Map all problems to their correct answers
+    const correctAnswers = {
+      "√1": "1",
+      "√4": "2",
+      "√9": "3",
+      "√16": "4",
+      "√289": "17",
+      "√169": "13",
+      "√25": "5",
+      "√64": "8",
+      "15²": "225",
+      "(-3)²": "9",
+      "20²": "400",
+      "(-10)²": "100",
+      "19²": "361",
+      "6²": "36",
+      "16²": "256"
+    };
+
+    // Check the answer
+    if (userInput === correctAnswers[currentProblem]) {
+      document.getElementById("isCorrect").innerHTML = "its correct";
+      know = know + 1;
+      document.getElementById("input").value = "";
+      removeSolvedProblem(currentProblem); // remove the solved problem
+      showProblems(); // show a new problem
+    } else {
+      document.getElementById("isCorrect").innerHTML = "its incorrect";
+      document.getElementById("input").value = "";
+      work = work + 1;
+    }
+  }
+
+  function checkWork() {
+    if (work === 3) {
+      know = know + 1
+      work = 0
+    }
+  }
+
+  setInterval(checkWork, 50);
+
+  function showProblems() {
+    if (problems.length === 0) {
+      document.getElementById('problem').innerHTML = "All done!";
+      return;
+    }
+    let randomIndex = Math.floor(Math.random() * problems.length);
+    document.getElementById('problem').textContent = problems[randomIndex];
+  }
+
+  function addWork() {
+    work = work + 1;
+    document.getElementById('work').innerHTML = "Pracovitost: " + work;
+  }ß
+
+  function addKnow() {
+    document.getElementById('know').innerHTML = "Vědomost: " + know;
+    know = know + 1;
+  }
+
+</script>
+</body>
+</html>

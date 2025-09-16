@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<link rel="stylesheet" href="style.css">
+<head>
+  <meta charset="UTF-8">
+  <title>To Do list</title>
+</head>
+<body style="text-align: center;">
+<h1 id="header">To do:</h1>
+<hr>
+<a href="main.html">
+  <div>
+    <button class="class1">back to main menu</button>
+  </div>
+</a>
+<div>
+  <button class="class1" onClick="clearList()">Clear list</button>
+</div>
+<div>
+  <button class="class1" onClick="addItem()">Add item</button>
+
+  <div class="rectangle">
+    <br>
+    <ul id="list">
+
+    </ul>
+  </div>
+
+  <script>
+    let numberOfItems = []
+    const maxItems = 11;
+
+    // --- Save current list to localStorage ---
+    function saveList() {
+      const items = [];
+      document.querySelectorAll("#list li input").forEach(input => {
+        items.push(input.value);
+      });
+      localStorage.setItem("todoList", JSON.stringify(items));
+    }
+
+    function startTimer(minutes, updateDisplay) {
+      const seconds = parseFloat(minutes) * 60
+      const milliseconds = seconds * 1000;
+      if (isNaN(milliseconds) || milliseconds <= 0) {
+        alert("Please enter a valid positive number for the timer.");
+        return;
+      }
+      let remaining = Math.floor(milliseconds / 1000);
+      updateDisplay.textContent = remaining + "s left";
+      const intervalId = setInterval(() => {
+        remaining--;
+        if (remaining > 0) {
+          updateDisplay.textContent = remaining + "s";
+        } else {
+          clearInterval(intervalId);
+          updateDisplay.textContent = "";
+          alert("Time is up!");
+        }
+      }, 1000);
+    }
+
+    function timerLengthPrompt(updateDisplay) {
+      const timerLength = prompt("How many minutes do you have?");
+      startTimer(timerLength, updateDisplay);
+    }
+
+    // --- Load saved list from localStorage ---
+    function loadList() {
+      const saved = JSON.parse(localStorage.getItem("todoList")) || [];
+      saved.forEach(text => {
+        addItem(text);
+      });
+    }
+
+    function clearList() {
+      document.getElementById('list').innerHTML = '';
+      numberOfItems.length = 0;
+      localStorage.removeItem("todoList"); // clear saved list
+    }
+
+    function addItem(text = "") {
+      if (numberOfItems.length >= maxItems) {
+        alert("Too many items")
+        return;
+      }
+
+      const li = document.createElement("li");
+      const input = document.createElement("input");
+      const button = document.createElement("button");
+      const timerButton = document.createElement("button");
+      const timeLeftDisplay = document.createElement("span");
+
+      timeLeftDisplay.style.marginLeft = "10px";
+      timeLeftDisplay.style.fontWeight = "bold";
+
+      li.id = "item" + numberOfItems.length;
+      li.style.textAlign = "center";
+      li.style.marginBottom = "10px";
+
+      input.type = "text";
+      input.style.backgroundColor = "#3E4870";
+      input.value = text; // load saved text
+
+      button.type = "button";
+      button.style.backgroundColor = "#3E4870";
+      button.style.fontSize = "12px";
+      button.textContent = "delete item";
+      button.style.borderRadius = "10px";
+      button.style.marginLeft = "7px";
+
+      timerButton.type = "button";
+      timerButton.style.backgroundColor = "#3E4870";
+      timerButton.style.fontSize = "12px";
+      timerButton.textContent = "start timer";
+      timerButton.style.borderRadius = "10px";
+      timerButton.style.marginLeft = "7px";
+      timerButton.onclick = () => timerLengthPrompt(timeLeftDisplay);
+
+      input.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+          addItem();
+          input.blur();
+        }
+      });
+
+      input.addEventListener("input", () => {
+        saveList();
+      }); // save as user types
+
+      button.onclick = function () {
+        li.remove();
+        numberOfItems = numberOfItems.filter(item => item !== li);
+        saveList(); // update storage
+      }
+
+      li.appendChild(input);
+      li.appendChild(button);
+      li.appendChild(timerButton);
+      li.appendChild(timeLeftDisplay);
+
+      document.getElementById("list").appendChild(li);
+      numberOfItems.push(li);
+
+      input.focus();
+
+      saveList(); // save new item immediately
+
+    }
+
+    // Load saved items on page load
+    window.onload = loadList;
+  </script>
+
+</body>
+</html>
